@@ -1,0 +1,40 @@
+name: Lab4 Unit Tests
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  test-calculator:
+    name: Test Calculator Functions
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      
+    - name: Setup Java JDK 17
+      uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+        
+    - name: Cache Maven dependencies
+      uses: actions/cache@v3
+      with:
+        path: ~/.m2
+        key: lab4-${{ hashFiles('pom.xml') }}
+        
+    - name: Compile project
+      run: mvn compile
+      
+    - name: Run JUnit tests
+      run: mvn test
+      
+    - name: Test summary
+      if: always()
+      run: |
+        echo "Test execution completed"
+        echo "View detailed results in the test report"
